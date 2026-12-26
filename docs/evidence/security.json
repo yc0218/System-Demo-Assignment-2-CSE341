@@ -1,0 +1,9 @@
+{
+  "nobody opens /admin/users": 401,
+  "child opens /admin/users": 403,
+  "teacher opens /admin/users": 403,
+  "administrator opens /admin/users": 200,
+  "child opens /teacher/students": 403,
+  "teacher opens own student": 200,
+  "teacher opens another class": 403
+}

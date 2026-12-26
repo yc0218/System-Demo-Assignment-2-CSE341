@@ -1,0 +1,57 @@
+# The physical view (Figure 5.1): three containers on one PPDK server PC.
+# Only Nginx is reachable from the classroom network.
+services:
+  nginx:
+    build: { context: ., dockerfile: nginx/Dockerfile }
+    ports: ['443:443', '80:80']
+    volumes: ['./nginx/certs:/etc/nginx/certs']
+    networks: [front]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+  api:
+    build: { context: ., dockerfile: server-api/Dockerfile }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://ppdk:${POSTGRES_PASSWORD:?Set it in .env}@db:5432/ppdk
+      JWT_SECRET: ${JWT_SECRET:?Set it in .env}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    networks: [front, back]
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/v1/health']
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    # Starts the nightly pg_dump loop beside the database.
+    entrypoint: ['sh', '-c', 'sh /backup-loop.sh & exec docker-entrypoint.sh postgres']
+    environment:
+      POSTGRES_USER: ppdk
+      POSTGRES_DB: ppdk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
+      TZ: Asia/Kuala_Lumpur
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+      - ./scripts/backup-loop.sh:/backup-loop.sh:ro
+    networks: [back]
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'ppdk']
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  pgdata:

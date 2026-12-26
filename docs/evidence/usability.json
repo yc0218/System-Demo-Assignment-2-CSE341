@@ -1,0 +1,42 @@
+{
+  "smallestChildTargetPx": {
+    "login": 200,
+    "passcode": 72,
+    "schedule": 72,
+    "Fruit basket": 72,
+    "First letters": 72,
+    "What comes next?": 72,
+    "How do they feel?": 72,
+    "Step by step": 72,
+    "trophies": 72,
+    "schedule (high contrast)": 72,
+    "Fruit basket (high contrast)": 72,
+    "First letters (high contrast)": 72,
+    "What comes next? (high contrast)": 72,
+    "How do they feel? (high contrast)": 72,
+    "Step by step (high contrast)": 72,
+    "trophies (high contrast)": 72
+  },
+  "axeProblems": {
+    "login": [],
+    "passcode": [],
+    "schedule": [],
+    "Fruit basket": [],
+    "First letters": [],
+    "What comes next?": [],
+    "How do they feel?": [],
+    "Step by step": [],
+    "trophies": [],
+    "schedule (high contrast)": [],
+    "Fruit basket (high contrast)": [],
+    "First letters (high contrast)": [],
+    "What comes next? (high contrast)": [],
+    "How do they feel? (high contrast)": [],
+    "Step by step (high contrast)": [],
+    "trophies (high contrast)": [],
+    "teacher progress": [],
+    "teacher activities": [],
+    "teacher sensory": [],
+    "admin people": []
+  }
+}

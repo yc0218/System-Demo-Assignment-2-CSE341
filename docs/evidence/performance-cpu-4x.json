@@ -1,0 +1,17 @@
+{
+  "cpuSlowdown": 4,
+  "touchToPicture": {
+    "samples": 105,
+    "medianMs": 33.6,
+    "p95Ms": 42,
+    "slowestMs": 54,
+    "under100ms": 105
+  },
+  "touchToSound": {
+    "samples": 105,
+    "medianMs": 29.8,
+    "p95Ms": 34.8,
+    "slowestMs": 44.4,
+    "under100ms": 105
+  }
+}
