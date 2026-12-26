@@ -1,0 +1,168 @@
+/* Screens for teachers and administrators. */
+.staff { min-height: 100%; background: #eef4f5; font: 17px/1.5 var(--staff-font); }
+.staff h1 { font-size: 28px; line-height: 1.2; }
+.staff h2 { font-size: 21px; line-height: 1.3; }
+.staff a { color: var(--deep); }
+.staff-login { display: grid; place-items: center; padding: 24px; }
+.staff-login form { display: grid; gap: 18px; width: min(400px, 100%); padding: 32px; }
+.staff label { display: grid; gap: 4px; font-weight: 700; }
+.staff input:not([type='checkbox'], [type='range']), .staff select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #5d7985;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 400;
+}
+.staff input[type='checkbox'] { width: 24px; height: 24px; accent-color: var(--deep); }
+.staff input[type='range'] { accent-color: var(--deep); }
+.panel { padding: 22px 24px; background: #fff; border: 1px solid #c4d5da; border-radius: 10px; }
+.button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--deep);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--deep);
+  font-weight: 700;
+}
+.button:hover { background: #e3eef1; }
+.button-main { background: var(--deep); color: #fff; }
+.button-main:hover { background: #0e3d52; }
+.button:disabled { opacity: 0.55; cursor: default; }
+.error { color: var(--error); font-weight: 700; }
+.quiet { margin-top: 14px; color: var(--ink-soft); }
+
+.staff-header { display: flex; align-items: center; gap: 24px; padding: 14px 28px; background: #14506b; color: #fff; }
+.staff-header p:first-child { margin-right: auto; font-size: 20px; font-weight: 700; }
+.staff-header .button { border-color: #fff; background: transparent; color: #fff; }
+.staff-header .button:hover { background: #0e3d52; }
+
+.teacher-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+}
+.class-list h2 { margin-bottom: 10px; }
+.class-list button {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+.class-list button:hover { background: #dfeaed; }
+.class-list button[aria-current='true'] { background: #cfe0e5; }
+.class-list img { grid-row: span 2; width: 48px; }
+.class-list strong { line-height: 1.2; }
+.class-list small { font-size: 15px; color: var(--ink-soft); }
+
+.child-heading { display: flex; align-items: center; gap: 14px; }
+.child-heading img { width: 60px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 20px; border-bottom: 1px solid #a9c3cb; }
+.tabs button { min-height: 44px; padding: 8px 18px; border: 0; border-bottom: 4px solid transparent; background: none; }
+.tabs button[aria-selected='true'] { border-bottom-color: var(--deep); font-weight: 700; }
+
+.totals { display: flex; flex-wrap: wrap; gap: 8px 44px; margin-bottom: 20px; }
+.totals dt { font-size: 15px; color: var(--ink-soft); }
+.totals dd { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-note { margin-bottom: 16px; font-size: 15px; color: var(--ink-soft); }
+
+.bar-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 142px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.bar-track { height: 18px; border-left: 1px solid #5d7985; }
+.bar-fill { height: 100%; border-radius: 0 4px 4px 0; background: #2f7391; }
+.bar-row:hover .bar-fill, .bar-row:focus .bar-fill { background: #14506b; }
+.bar-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.week-chart { position: relative; }
+.week-chart svg { display: block; width: 100%; overflow: visible; }
+.week-chart text { font: 13px var(--staff-font); fill: var(--ink-soft); }
+.week-chart .value-label { font-weight: 700; fill: var(--ink); }
+.week-chart .grid { stroke: #dbe6e9; }
+.week-chart .line { fill: none; stroke: #2f7391; stroke-width: 2; }
+.week-chart .dot { fill: #2f7391; stroke: #fff; stroke-width: 2; }
+.week-chart .crosshair { stroke: #5d7985; }
+.tooltip {
+  position: absolute;
+  z-index: 3;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #17303f;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+.staff details { margin-top: 14px; }
+.staff summary { padding: 8px 0; color: var(--deep); font-weight: 700; cursor: pointer; }
+.staff table { width: 100%; border-collapse: collapse; }
+.staff th, .staff td { padding: 9px 10px 9px 0; border-bottom: 1px solid #d3e0e4; text-align: left; vertical-align: middle; }
+.staff th { font-size: 15px; }
+.staff .number { text-align: right; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; }
+.table-scroll td:last-child { white-space: nowrap; }
+
+.assign-row {
+  display: grid;
+  grid-template-columns: 24px 44px 1fr 170px 96px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d3e0e4;
+}
+.assign-row img { width: 44px; }
+.assign-row p { font-size: 15px; color: var(--ink-soft); }
+.assign-row label { font-weight: 400; }
+.move { display: flex; gap: 6px; }
+.move .button { width: 44px; padding: 0; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+
+.sensory { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+.staff .switch-row { grid-template-columns: 24px 1fr; gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid #d3e0e4; }
+.switch-row small { grid-column: 2; font-weight: 400; font-size: 15px; color: var(--ink-soft); }
+.preview {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 10px;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--child-font);
+}
+
+.admin-layout { max-width: 1180px; margin: 0 auto; padding: 24px 28px 48px; }
+.admin-layout .panel + .panel { margin-top: 20px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  align-items: end;
+  gap: 16px;
+  margin-top: 14px;
+}
+.passcode-field { display: flex; gap: 6px; }
+.state-off { color: var(--ink-soft); }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 700; }
+
+@media (max-width: 960px) {
+  .teacher-layout, .charts, .sensory { grid-template-columns: 1fr; }
+  .assign-row { grid-template-columns: 24px 44px 1fr; }
+}

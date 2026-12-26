@@ -1,0 +1,107 @@
+/*
+ * One set of tokens for the whole app. Plug-ins have no CSS of their own, so
+ * changing these for a sensory profile changes every activity at once.
+ */
+:root {
+  --mist: #d7e6ea;
+  --paper: #f8fbfb;
+  --ink: #17303f;
+  --ink-soft: #46606d;
+  --line: #9db8c1;
+  --deep: #14506b;
+  --on-deep: #ffffff;
+  --star: #f2b632;
+  --right: #1e6e4f;
+  --right-soft: #d3ebdf;
+  --again-soft: #fbe9c8;
+  --hint: #c26a00;
+  --error: #a3341f;
+
+  --literacy: #f3c9bd;
+  --numeracy: #bcd6ee;
+  --cognitive: #d6cbe9;
+  --communication: #f4dda6;
+  --life-social-skills: #c3e0c5;
+
+  --border: 3px;
+  --child-font: 'Lexend', system-ui, sans-serif;
+  --staff-font: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* These also apply to the preview box on the teacher's sensory settings. */
+[data-contrast='high'] {
+  --mist: #000000;
+  --paper: #000000;
+  --ink: #ffffff;
+  --ink-soft: #ffffff;
+  --line: #ffffff;
+  --deep: #ffe14d;
+  --on-deep: #000000;
+  --star: #ffe14d;
+  --right: #7dffb2;
+  --right-soft: #003d1e;
+  --again-soft: #4a3300;
+  --hint: #ffe14d;
+  --error: #ffb3a3;
+  --literacy: #000000;
+  --numeracy: #000000;
+  --cognitive: #000000;
+  --communication: #000000;
+  --life-social-skills: #000000;
+  --border: 5px;
+}
+
+/* Pictures keep a white backing in high contrast, because dark drawings vanish on black. */
+[data-contrast='high'] :is(.tile-face, .stage, .order-slot, .container-items, .container, .now-card, .strip-card) img {
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px;
+}
+
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 5px solid var(--hint); outline-offset: 3px; }
+.loading { padding: 48px; font: 24px var(--child-font); }
+
+.evidence {
+  position: fixed;
+  left: 12px;
+  top: 112px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: #17303f;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  font: 13px/1.45 var(--staff-font);
+  pointer-events: none;
+}
+.evidence h2 { font-size: 14px; }
+.evidence dl { display: grid; grid-template-columns: auto auto; column-gap: 14px; }
+.evidence dd { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
